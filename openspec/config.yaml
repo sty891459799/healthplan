@@ -1,0 +1,6 @@
+profile: core
+schema: spec-driven
+project_context: |
+  HealthPlan 是一个 Java 21 和 Spring Boot 4 后端项目。
+  第一版通过 iPhone 快捷指令上传 Apple 健康的每日汇总，不开发独立前端。
+  健康数据按用户和日期幂等保存，报告通过邮件发送。
