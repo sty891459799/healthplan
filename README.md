@@ -32,6 +32,17 @@ HealthPlan 是一个面向 Apple Watch 用户的健康数据分析后端。第�
 ./mvnw.cmd test
 ```
 
+启动服务后，局域网中的 iPhone 可以访问 `http://电脑局域网IP:8080`。当前测试上传凭证为 `dev-token`，示例请求如下：
+
+```powershell
+curl.exe -X POST http://localhost:8080/api/v1/activity/daily `
+  -H "Authorization: Bearer dev-token" `
+  -H "Content-Type: application/json" `
+  -d '{"activityDate":"2026-12-10","timeZone":"Asia/Shanghai","steps":8000,"exerciseMinutes":35}'
+```
+
+当前接口使用内存保存数据，重启服务后数据会清空。它用于验证快捷指令和局域网链路，后续 OpenSpec 任务会替换为 PostgreSQL 和正式用户凭证。
+
 OpenSpec 的 CLI 安装和初始化命令如下：
 
 ```powershell
